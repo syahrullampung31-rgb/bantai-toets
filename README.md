@@ -57,8 +57,6 @@ npm run setup
 
 # 2. Isi environment (lihat .env.example)
 cp .env.example server/.env        # lalu isi GEMINI_API_KEY
-# (opsional) buat client/.env berisi: VITE_API_URL=http://localhost:3001
-# (kosongkan/tidak usah diisi kalau frontend dan backend jalan di server yang sama)
 # Alternatif tanpa .env: isi key Gemini dari dalam aplikasi, menu "Pengaturan API".
 
 # 3. Mode dev — client + server jalan bersamaan
@@ -85,13 +83,12 @@ masih bisa dipakai, tetapi tidak perlu lagi.
 |---|---|---|
 | `PORT` | `server/.env` | Port backend (default `3001`) |
 | `GEMINI_API_KEY` | `server/.env` | API key Gemini gratis (untuk generate kuis + transkrip) |
-| `GEMINI_MODEL` | `server/.env` | Model Gemini (default `gemini-2.5-flash`) |
+| `GEMINI_MODEL` | `server/.env` | Model Gemini (default `gemini-3.5-flash-lite`) |
 | `AI_PROVIDER` | `server/.env` | Provider generate kuis: `gemini` (default, gratis) atau `claude` |
 | `TRANSCRIBE_PROVIDER` | `server/.env` | Provider transkrip: `gemini` (default, gratis) atau `whisper` |
 | `ANTHROPIC_API_KEY` | `server/.env` | API key Claude — opsional, hanya bila `AI_PROVIDER=claude` |
 | `ANTHROPIC_MODEL` | `server/.env` | Model Claude (default `claude-sonnet-4-5`) |
 | `OPENAI_API_KEY` | `server/.env` | API key OpenAI — opsional, hanya bila `TRANSCRIBE_PROVIDER=whisper` |
-| `VITE_API_URL` | `client/.env` | URL backend (default `http://localhost:3001`) |
 
 API key **hanya** dibaca backend dari `.env` — tidak pernah dikirim ke frontend.
 Pengecualian: key yang diisi user lewat menu "Pengaturan API" di aplikasi
@@ -121,7 +118,7 @@ Tiga cara memakai key di Bantai Toets (urut prioritas):
 Prioritas backend: env `GEMINI_API_KEY` (cara 1 dan 3) dipakai dulu; header
 dari menu Pengaturan (cara 2) dipakai hanya kalau env kosong.
 
-**Free tier & rate limit (model `gemini-2.5-flash`):** gratis dengan batas
+**Free tier & rate limit (model `gemini-3.5-flash-lite`):** gratis dengan batas
 permintaan — laporan terbaru menyebut sekitar 10 permintaan/menit dan 250
 permintaan/hari (angka ini sering diubah Google; cek batas akunmu di dashboard
 kuota AI Studio). Kalau batas tercapai, API mengembalikan error 429 dan
