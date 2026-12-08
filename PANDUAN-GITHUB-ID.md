@@ -52,17 +52,28 @@ Yang dibutuhkan: file `bantai-toets.zip`, akun GitHub (gratis), dan akun Google.
 6. Pilih repository **`bantai-toets`**, lalu klik **Import**.
 7. Tunggu AI Studio membaca project-nya. Project ini sudah satu pintu masuk (file `package.json` di folder utama), jadi AI Studio tahu cara menjalankannya: `npm run dev` untuk mode dev, `npm run build` + `npm start` untuk production.
 
-## Langkah 6 — Isi API key
+## Langkah 6 — API key Gemini (gratis)
 
-Fitur generate kuis (Claude) dan transkrip audio (Whisper) butuh API key.
-Tanpa key, catatan, materi, dan kuis manual tetap bisa dipakai.
+Fitur generate kuis dan transkrip audio memakai **Google Gemini API (free
+tier)**. Kabar baik: kalau aplikasi jalan di AI Studio, key-nya **sudah
+disediakan otomatis** sebagai secret bernama `GEMINI_API_KEY` — kamu tidak
+perlu mengisi apa pun di sini.
 
-1. Di AI Studio, buka **Settings** (pengaturan) aplikasi ini.
-2. Cari bagian **Environment variables** atau **Secrets**.
-3. Tambahkan dua ini:
-   - `ANTHROPIC_API_KEY` → isi API key Claude (dari console.anthropic.com)
-   - `OPENAI_API_KEY` → isi API key OpenAI (dari platform.openai.com)
-4. Simpan. Lihat file `.env.example` di repo sebagai contoh nama variabelnya.
+Kalau suatu saat key itu tidak tersedia (misalnya aplikasi dipindah ke server
+lain), ada dua cara lain mengisi key:
+
+**Cara A — dari dalam aplikasi (paling gampang):**
+1. Buka aplikasi Bantai Toets, klik menu **Pengaturan API** (di atas).
+2. Tempel API key Gemini di kolom `GEMINI_API_KEY`, klik **Simpan**.
+3. Key tersimpan di browser kamu sendiri. Buat key gratis di
+   **aistudio.google.com/apikey** (masuk dengan akun Google → Create API key).
+
+**Cara B — lewat file .env di server:**
+1. Isi baris `GEMINI_API_KEY=...` di file `server/.env` (lihat `.env.example`).
+
+Urutan pemakaian key di backend: environment server dulu (secret otomatis AI
+Studio / file `.env`), baru key dari menu Pengaturan API kalau environment
+kosong. Jadi kalau aplikasi jalan di AI Studio, cara A dan B tidak diperlukan.
 
 ## Langkah 7 — Deploy
 
@@ -72,13 +83,42 @@ Tanpa key, catatan, materi, dan kuis manual tetap bisa dipakai.
 
 ---
 
+## Update kode yang sudah di-import (kalau ada zip versi baru)
+
+Kalau kamu menerima file `bantai-toets.zip` versi baru setelah project ini
+sudah di-import ke AI Studio, begini cara memperbaruinya — tetap tanpa
+terminal:
+
+1. Buka (unzip) file zip baru itu di laptop.
+2. Buka repo `bantai-toets` di GitHub (github.com → repo kamu).
+3. **Untuk tiap file yang berubah** (biasanya disebutkan saat zip dikirim,
+   misalnya `server/src/lib/gemini.ts` atau `README.md`): buka foldernya di
+   GitHub, klik nama file itu, lalu klik ikon **pensil** (Edit) atau tombol
+   **Upload files** untuk menimpa — cara paling gampang: klik **Add file →
+   Upload files**, lalu drag-and-drop file baru itu ke halaman upload.
+   GitHub akan menimpa file lama dengan versi baru.
+   - Kalau file barunya banyak, ulangi langkah ini per file/folder. Jangan
+     upload ulang seluruh project dari nol — cukup file yang berubah.
+4. Setelah semua file baru ter-commit, kembali ke AI Studio: buka aplikasi
+   `bantai-toets` di Build, perubahan dari GitHub akan ditarik lewat sync
+   otomatis. Kalau aplikasi tidak berubah juga, tutup lalu buka lagi
+   aplikasinya, atau lakukan **Import from GitHub** ulang (Langkah 5) ke
+   repo yang sama.
+5. Deploy ulang dari AI Studio kalau diminta.
+
+Catatan: jangan pernah upload file `.env` (berisi API key) ke GitHub.
+API key cukup diisi lewat menu **Pengaturan API** di aplikasi.
+
+---
+
 ## Kalau ada masalah
 
 | Masalah | Yang dilakukan |
 |---|---|
 | Upload GitHub gagal / file tidak muncul | Pastikan yang di-upload isi folder, bukan file zip. Coba lagi dari Langkah 4. |
 | AI Studio tidak menemukan repo | Pastikan repo di GitHub namanya `bantai-toets` dan sudah berisi file (bukan kosong). |
-| Aplikasi jalan tapi generate kuis error | Berarti API key belum diisi — kembali ke Langkah 6. |
-| Mau menjalankan di laptop sendiri (tanpa AI Studio) | Lihat **README.md** bagian "Cara menjalankan": cukup `npm run setup`, lalu `npm run dev`. |
+| Aplikasi jalan tapi generate kuis / transkrip error | Berarti API key Gemini belum tersedia — isi lewat menu **Pengaturan API** di aplikasi (lihat Langkah 6). Kalau muncul pesan limit/429, kuota harian free tier habis — tunggu reset tengah malam waktu Pasifik. |
+| Kode baru tidak muncul di AI Studio setelah update GitHub | Tunggu sync selesai, lalu refresh aplikasi di AI Studio. Kalau tetap tidak berubah, lakukan **Import from GitHub** ulang (Langkah 5). |
+| Mau menjalankan di laptop sendiri (tanpa AI Studio) | Lihat **README.md** bagian "Cara menjalankan": cukup `npm run setup`, lalu `npm run dev`. Isi `GEMINI_API_KEY` di `server/.env` atau lewat menu **Pengaturan API**. |
 
 Selamat memakai Bantai Toets!
